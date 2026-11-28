@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>УГОЛ — Дизайнерская мебель для вас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1EDE6;
+      --green-brand: #1B7514;
+      --green-dark: #13540E;
+      --green-light: #E8F3E7;
+      --brown-brand: #5C3B0C;
+      --brown-dark: #3E2707;
+      --brown-light: #F3ECE3;
+      --text-main: #241C14;
+      --text-muted: #6B6259;
+      --border-color: #E5DFD5;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 12px 32px rgba(62, 39, 7, 0.06);
+      --shadow-hover: 0 18px 40px rgba(27, 117, 20, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-logo-svg {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--green-brand);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--brown-brand);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--brown-brand);
+    }
+
+    .tab-btn.active {
+      background: var(--green-brand);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 117, 20, 0.25);
+    }
+
+    .header-cta {
+      background: var(--brown-brand);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--brown-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Основной контейнер и вкладки */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero + Видео блок */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--green-light);
+      color: var(--green-brand);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-brand);
+    }
+
+    h1 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span {
+      color: var(--green-brand);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--green-brand);
+      color: #FFFFFF;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px rgba(27, 117, 20, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--brown-brand);
+      border: 1.5px solid var(--brown-brand);
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--brown-light);
+    }
+
+    /* Контейнер для видео */
+    .video-showcase {
+      background: var(--bg-card);
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    .video-wrapper {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #EAE6DF;
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6px 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .video-caption strong {
+      color: var(--brown-brand);
+    }
+
+    /* Секция преимуществ */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--brown-light);
+      color: var(--brown-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .feature-card:nth-child(2) .feature-icon {
+      background: var(--green-light);
+      color: var(--green-brand);
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Каталог карточек */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--brown-brand);
+      color: #FFFFFF;
+      border-color: var(--brown-brand);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-art {
+      height: 200px;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--green-brand);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown-brand);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .btn-card {
+      background: var(--green-light);
+      color: var(--green-brand);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-card:hover {
+      background: var(--green-brand);
+      color: #FFFFFF;
+    }
+
+    /* О студии */
+    .about-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-box h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--brown-brand);
+    }
+
+    .about-box p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-item {
+      background: var(--bg-main);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--green-brand);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Форма заказа */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .contact-card, .form-card {
+      background: var(--bg-card);
+      padding: 36px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-main);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green-brand);
+      background: #FFFFFF;
+    }
+
+    .success-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Футер */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-soft);
+      padding: 32px 24px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Адаптив */
+    @media (max-width: 900px) {
+      .hero-grid, .about-box, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-container {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="switchTab('home')">
+        <!-- Векторный логотип УГОЛ в фирменных коричнево-зелёных оттенках -->
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 10V32C14 36.4183 17.5817 40 22 40H38V54" stroke="#1B7514" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M46 10V30C46 34.4183 42.4183 38 38 38H24" stroke="#5C3B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 54H38" stroke="#5C3B0C" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">УГОЛ</span>
+          <span class="brand-sub">мебель для вас</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Навигация по разделам">
+        <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">Главная</button>
+        <button class="tab-btn" data-tab="catalog" onclick="switchTab('catalog')">Каталог</button>
+        <button class="tab-btn" data-tab="about" onclick="switchTab('about')">О студии</button>
+        <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')">Заказать</button>
+      </nav>
+
+      <button class="header-cta" onclick="switchTab('contact')">Подобрать мебель</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ВКЛАДКА 1: ГЛАВНАЯ С ВИДЕОРОЛИКОМ -->
+    <section id="tab-home" class="tab-section active">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Новая коллекция 2026
+          </div>
+          <h1>Твой идеальный <span>УГОЛ</span> в один клик</h1>
+          <p class="hero-desc">
+            Дизайнерская мебель с характером: превращаем пустые белые стены в продуманное, тёплое пространство для жизни, работы и отдыха.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="switchTab('catalog')">Смотреть коллекцию</button>
+            <button class="btn-secondary" onclick="switchTab('about')">О концепции</button>
+          </div>
+        </div>
+
+        <!-- Плеер с промо-роликом -->
+        <div class="video-showcase">
+          <div class="video-wrapper">
+            <!-- Важно: положи свой видеофайл рядом с index.html и назови его promo.mp4 -->
+            <video id="promoVideo" controls playsinline preload="metadata">
+              <source src="promo.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+          </div>
+          <div class="video-caption">
+            <span>Промо-история бренда <strong>«УГОЛ»</strong></span>
+            <span>0:20 • Дизайнерская коллекция</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карточки преимуществ -->
+      <div class="section-header">
+        <div>
+          <h2>Почему выбирают «УГОЛ»</h2>
+          <p>Продуманная эргономика и натуральные оттенки в каждой детали</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Сборка без стресса</h3>
+          <p>Модульные конструкции и понятная геометрия — обустройте комнату так же легко, как в нашем ролике.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Дизайнерские акценты</h3>
+          <p>Сочетаем спокойные природные оттенки с выразительными цветовыми акцентами для живого интерьера.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Эргономика пространства</h3>
+          <p>Каждое кресло, диван и консоль спроектированы так, чтобы экономить место и дарить максимум уюта.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: КАТАЛОГ МЕБЕЛИ ИЗ РОЛИКА -->
+    <section id="tab-catalog" class="tab-section">
+      <div class="section-header">
+        <div>
+          <h2>Мебель из нашего ролика</h2>
+          <p>Выберите предметы, которые преобразили интерьер в видео</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-chip active" onclick="filterProducts('all', this)">Все предметы</button>
+        <button class="filter-chip" onclick="filterProducts('living', this)">Гостиная</button>
+        <button class="filter-chip" onclick="filterProducts('work', this)">Рабочая зона</button>
+        <button class="filter-chip" onclick="filterProducts('decor', this)">Свет и декор</button>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid">
+        <!-- Товар 1 -->
+        <article class="product-card" data-category="living">
+          <div class="product-art">
+            <span class="product-tag">Хит из ролика</span>
+            <!-- Векторная иллюстрация дивана -->
+            <svg width="180" height="90" viewBox="0 0 180 90" fill="none">
+              <rect x="20" y="25" width="140" height="35" rx="8" fill="#8FA3B0"/>
+              <rect x="65" y="25" width="50" height="35" fill="#F0544F"/>
+              <rect x="12" y="42" width="156" height="24" rx="6" fill="#758A99"/>
+              <rect x="65" y="42" width="50" height="24" fill="#D9433E"/>
+              <rect x="24" y="66" width="8" height="14" rx="2" fill="#5C3B0C"/>
+              <rect x="148" y="66" width="8" height="14" rx="2" fill="#5C3B0C"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Гостиная</span>
+            <h3 class="product-title">Диван «Композиция №1»</h3>
+            <p class="product-desc">Трёхместный дизайнерский диван с контрастной центральной секцией и износостойкой обивкой.</p>
+            <div class="product-footer">
+              <span class="product-price">54 900 ₽</span>
+              <button class="btn-card" onclick="orderItem('Диван «Композиция №1»')">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Товар 2 -->
+        <article class="product-card" data-category="work">
+          <div class="product-art">
+            <span class="product-tag">Выбор студии</span>
+            <!-- Векторная иллюстрация стола с тумбой -->
+            <svg width="180" height="100" viewBox="0 0 180 100" fill="none">
+              <rect x="20" y="28" width="140" height="8" rx="3" fill="#5C3B0C"/>
+              <rect x="26" y="36" width="6" height="48" fill="#5C3B0C"/>
+              <rect x="115" y="36" width="40" height="48" rx="4" fill="#F0544F"/>
+              <line x1="115" y1="52" x2="155" y2="52" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="115" y1="68" x2="155" y2="68" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Рабочая зона</span>
+            <h3 class="product-title">Стол «Модуль-Офис»</h3>
+            <p class="product-desc">Лаконичная столешница из натурального шпона дуба с яркой акцентной тумбой на 3 ящика.</p>
+            <div class="product-footer">
+              <span class="product-price">28 400 ₽</span>
+              <button class="btn-card" onclick="orderItem('Стол «Модуль-Офис»')">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Товар 3 -->
+        <article class="product-card" data-category="work">
+          <div class="product-art">
+            <!-- Векторная иллюстрация кресла -->
+            <svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+              <rect x="46" y="16" width="48" height="36" rx="12" fill="#F0544F"/>
+              <rect x="42" y="56" width="56" height="12" rx="6" fill="#D9433E"/>
+              <rect x="67" y="68" width="6" height="22" fill="#5C3B0C"/>
+              <path d="M46 94L70 86L94 94" stroke="#5C3B0C" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Рабочая зона</span>
+            <h3 class="product-title">Кресло «Эрго-Угол»</h3>
+            <p class="product-desc">Поворотное кресло с анатомической поддержкой спины для долгих творческих задач.</p>
+            <div class="product-footer">
+              <span class="product-price">19 200 ₽</span>
+              <button class="btn-card" onclick="orderItem('Кресло «Эрго-Угол»')">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Товар 4 -->
+        <article class="product-card" data-category="decor">
+          <div class="product-art">
+            <!-- Векторная иллюстрация настенной полки -->
+            <svg width="170" height="90" viewBox="0 0 170 90" fill="none">
+              <rect x="25" y="25" width="120" height="36" rx="4" stroke="#1B7514" stroke-width="6" fill="#E8F3E7"/>
+              <rect x="92" y="33" width="7" height="22" fill="#5C3B0C"/>
+              <rect x="102" y="31" width="7" height="24" fill="#F0544F"/>
+              <rect x="112" y="35" width="7" height="20" fill="#1B7514"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">Свет и декор</span>
+            <h3 class="product-title">Полка «Рама-Кант»</h3>
+            <p class="product-desc">Подвесная консольная полка с фирменным оливково-зелёным контуром для книг и мелочей.</p>
+            <div class="product-footer">
+              <span class="product-price">9 800 ₽</span>
+              <button class="btn-card" onclick="orderItem('Полка «Рама-Кант»')">Заказать</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: О СТУДИИ -->
+    <section id="tab-about" class="tab-section">
+      <div class="about-box">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Философия бренда
+          </div>
+          <h2>Создаём пространство, в которое хочется возвращаться</h2>
+          <p>
+            Магазин дизайнерской мебели <strong>«УГОЛ»</strong> родился из простой идеи: даже самая пустая комната способна преобразиться за считанные минуты, если подобрать правильные формы и оттенки.
+          </p>
+          <p>
+            В наших коллекциях мы опираемся на природную гармонию лесного зелёного и тёплого древесно-коричневого цветов, дополняя их смелыми современными акцентами.
+          </p>
+          <button class="btn-primary" style="margin-top: 12px;" onclick="switchTab('contact')">Обсудить ваш интерьер</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Экологичные материалы и массив дерева</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3 дня</div>
+            <div class="stat-label">Средний срок доставки и сборки</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5 лет</div>
+            <div class="stat-label">Фирменная гарантия на каркас</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3D</div>
+            <div class="stat-label">Бесплатная расстановка в вашей комнате</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ЗАКАЗАТЬ / КОНТАКТЫ -->
+    <section id="tab-contact" class="tab-section">
+      <div class="section-header">
+        <div>
+          <h2>Оформить заказ или консультацию</h2>
+          <p>Оставьте заявку — дизайнер поможет подобрать комплект под размеры вашей комнаты</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 style="font-size: 22px; margin-bottom: 16px; color: var(--brown-brand);">Шоурум «УГОЛ»</h3>
+          <p style="color: var(--text-muted); margin-bottom: 24px;">
+            Приходите протестировать диваны, посмотреть образцы тканей и выпить чашку кофе в нашем уютном пространстве.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px;">
+            <div><strong>Адрес:</strong> Дизайн-квартал, ул. Архитекторов, 14</div>
+            <div><strong>Режим работы:</strong> Ежедневно с 10:00 до 21:00</div>
+            <div><strong>Телефон:</strong> +7 (800) 555-35-35</div>
+            <div><strong>Почта:</strong> hello@ugol-mebel.ru</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="orderForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <label for="userName">Ваше имя</label>
+              <input type="text" id="userName" placeholder="Например, Анна" required />
+            </div>
+            <div class="form-group">
+              <label for="userPhone">Телефон или Telegram</label>
+              <input type="text" id="userPhone" placeholder="+7 (999) 000-00-00 или @username" required />
+            </div>
+            <div class="form-group">
+              <label for="selectedProduct">Интересующий предмет или услуга</label>
+              <select id="selectedProduct">
+                <option value="Полный комплект из видеоролика">Полный комплект из видеоролика</option>
+                <option value="Диван «Композиция №1»">Диван «Композиция №1»</option>
+                <option value="Стол «Модуль-Офис»">Стол «Модуль-Офис»</option>
+                <option value="Кресло «Эрго-Угол»">Кресло «Эрго-Угол»</option>
+                <option value="Полка «Рама-Кант»">Полка «Рама-Кант»</option>
+                <option value="Индивидуальный подбор интерьера">Индивидуальный подбор интерьера</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="userComment">Комментарий</label>
+              <textarea id="userComment" rows="3" placeholder="Укажите размеры комнаты или пожелания по цвету..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">Отправить заявку</button>
+            <div id="successBanner" class="success-banner">
+              Спасибо! Ваша заявка принята. Дизайнер студии «УГОЛ» свяжется с вами в ближайшее время.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <strong style="color: var(--green-brand); font-size: 16px;">УГОЛ</strong>
+        <span>— дизайнерская мебель для вас</span>
+      </div>
+      <div>© 2026 Мебельная студия «УГОЛ». Все права защищены.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Переключение вкладок
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetSection = document.getElementById('tab-' + tabId);
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+
+      if (targetSection) targetSection.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Фильтрация товаров в каталоге
+    function filterProducts(category, chipElement) {
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+      chipElement.classList.add('active');
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Переход из карточки товара сразу в форму заказа с подстановкой названия
+    function orderItem(productName) {
+      switchTab('contact');
+      const select = document.getElementById('selectedProduct');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === productName) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    // Обработка отправки формы
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const banner = document.getElementById('successBanner');
+      banner.style.display = 'block';
+      event.target.reset();
+      setTimeout(() => {
+        banner.style.display = 'none';
+      }, 6000);
+    }
+  </script>
+</body>
+</html>
